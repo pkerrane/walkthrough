@@ -11,7 +11,7 @@ library(dplyr)
 library(nflfastR)
 library(nflplotR)
 
-wk <- 12                 # <-- set the week you want, then run
+wk <- 13                 # <-- set the week you want, then run
 
 # =====================================================================
 # DATA  (RBSDM-matched: nflverse xpass/pass_oe columns, then filter to the week)
