@@ -8,8 +8,8 @@ options(scipen = 9999)
 
 pbp <- load_pbp(2026)
 
-minplays <- 50
-dbs <- 40
+minplays <- 80
+dbs <- 80
 
 
 qbs <- pbp %>%
