@@ -47,7 +47,7 @@ TEAM_NICK <- c(
 OUT_DIR <- if (.Platform$OS.type == "windows") {
   "C:/Users/patri/Documents/Walkthrough 26/weekly_defense"
 } else {
-  file.path(path.expand("~"), "Downloads", "weekly_defense")
+  file.path(path.expand("~"), "Documents", "Walkthrough 2026", "weekly_defense")
 }
 
 # ---- auth (same account as the other charts) ------------------------
