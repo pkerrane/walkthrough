@@ -12,7 +12,7 @@ library(dplyr)
 library(nflfastR)
 library(nflplotR)
 
-wk <- 14                 # <-- set the week you want, then run
+wk <- 15                 # <-- set the week you want, then run
 
 # ---- tunables for the rings ----------------------------------------
 CIRCLE_SIZE   <- 30
@@ -23,7 +23,7 @@ OUT_DIR <- if (.Platform$OS.type == "windows") {
   file.path("C:/Users/patri/Documents/Walkthrough 26",
             "Weekly Expected Pass Circled Teams", paste0("Week ", wk))
 } else {
-  file.path(path.expand("~/Downloads"),
+  file.path(path.expand("~/Documents/Walkthrough 2026"),
             "Weekly Expected Pass Circled Teams", paste0("Week ", wk))
 }
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
