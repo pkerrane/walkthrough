@@ -14,12 +14,17 @@ RUN
     -> charts land in ./output/ (base) and ./output/circled/ (one per QB)
 """
 import os
+import sys
 import argparse
 import re
 import unicodedata
 from pathlib import Path
 
 import numpy as np
+import matplotlib
+# draw off-screen at the saved resolution; the Mac's default (Retina) mode
+# measures at 2x and put the circle in the wrong place
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
 from matplotlib.patches import Ellipse
@@ -28,45 +33,49 @@ from matplotlib.transforms import IdentityTransform
 # ---------------------------------------------------------------------------
 # CONFIG
 # ---------------------------------------------------------------------------
-# command line: py qb_epa_full.py [--year 2026] [--minplays 10]
-#   --year accepts one season, a range, or a list:  2026 | 2022-2026 | 2022,2024
+YEAR = 2026        # <-- set the season here (or override on the command line with --year)
+
+# command line: py qb_epa_weeks.py <weeks> [--year 2026] [--minplays N]
+#   weeks can be separate numbers or ranges:  4 5   |   1-3   |   1-3 5 8-9
 _ap = argparse.ArgumentParser()
-_ap.add_argument("--year", type=str, default="2026",
-                 help="season(s): 2026, or a range/list like 2022-2026 or 2022,2024")
-_ap.add_argument("--minplays", type=int, default=10, help="min plays/dropbacks to qualify (default 10)")
+_ap.add_argument("weeks", nargs="+", help="week(s): e.g. '4 5' or '1-3' or '1-3 5'")
+_ap.add_argument("--year", type=int, default=YEAR, help=f"season (default {YEAR})")
+_ap.add_argument("--minplays", type=int, default=None,
+                 help="min plays to qualify (default 10 x number of weeks)")
 _args = _ap.parse_args()
 
-def _parse_years(tok):
+def _parse_weeks(tokens):
     out = []
-    for part in str(tok).replace(",", " ").split():
-        if "-" in part:
-            a, b = part.split("-")
+    for t in tokens:
+        t = str(t).strip()
+        if "-" in t:                       # a range like 1-3
+            a, b = t.split("-")
             out.extend(range(int(a), int(b) + 1))
         else:
-            out.append(int(part))
+            out.append(int(t))
     return sorted(set(out))
 
-def _years_label(ys, sep):
-    if len(ys) == 1:
-        return str(ys[0])
-    if ys == list(range(ys[0], ys[-1] + 1)):        # consecutive -> a range
-        return f"{ys[0]}-{ys[-1]}"
-    return sep.join(str(y) for y in ys)
+WEEKS    = _parse_weeks(_args.weeks)
+SEASON   = _args.year
+# default min plays scales with the span: 10 per week unless overridden
+MINPLAYS = _args.minplays if _args.minplays is not None else 10 * len(WEEKS)
 
-SEASONS   = _parse_years(_args.year)
-YR_LABEL  = _years_label(SEASONS, ", ")   # for the title
-YR_FOLDER = _years_label(SEASONS, "_")    # for the folder name
-MINPLAYS  = _args.minplays
-DBS       = round(0.8 * MINPLAYS)   # dropback floor = 80% of plays
-_home     = os.environ.get("USERPROFILE") or os.path.expanduser("~")
+def _weeks_label(ws, sep):
+    if len(ws) == 1:
+        return f"Week {ws[0]}"
+    if ws == list(range(ws[0], ws[-1] + 1)):      # consecutive -> a range
+        return f"Weeks {ws[0]}-{ws[-1]}"
+    return "Weeks " + sep.join(str(w) for w in ws)
+
+WK_LABEL  = _weeks_label(WEEKS, ", ")   # for the title
+WK_FOLDER = _weeks_label(WEEKS, "_")    # for the folder name
+DBS      = round(0.8 * MINPLAYS)   # dropback floor = 80% of plays
+# output -> Walkthrough 26 / Weekly EPA Circled QBs / Week <wk>
+_home    = os.environ.get("USERPROFILE") or os.path.expanduser("~")
 # main folder: "Walkthrough 26" on the Windows PC, "Walkthrough 2026" on the Mac
 _wt       = "Walkthrough 26" if os.name == "nt" else "Walkthrough 2026"
-# single season keeps the usual folder; multi-season gets its own
-if len(SEASONS) > 1:
-    OUTPUT = Path(_home) / "Documents" / _wt / "Multi-Season EPA Circled QBs" / YR_FOLDER
-else:
-    OUTPUT = Path(_home) / "Documents" / _wt / "EPA Circled QBs"
-CREDIT    = "Figure: @PatKerrane  |  Data: @nflfastR"
+OUTPUT   = Path(_home) / "Documents" / _wt / "Multi-Week EPA Circled QBs" / WK_FOLDER
+CREDIT   = "Figure: @PatKerrane  |  Data: @nflfastR"
 
 # Data arrays — filled by load_data() from the live pull.
 NAMES, SR, EPAG, EPA_PLAY, CPOE, COL, IDS = [], None, None, None, None, [], []
@@ -80,14 +89,10 @@ def load_data():
     global NAMES, SR, EPAG, EPA_PLAY, CPOE, COL, IDS, FULL_BY_ID, RUSH_EPA_G
     import nflreadpy as nfl
 
-    pbp = nfl.load_pbp(SEASONS).to_pandas().reset_index(drop=True)
-    # keep only the columns this chart needs (full pbp is 200+ cols; this
-    # avoids a memory blow-up when pooling several seasons)
-    keep = ["id", "name", "posteam", "game_id", "epa", "qb_epa", "cpoe",
-            "success", "pass", "rush", "qb_scramble", "qb_kneel", "qb_spike"]
-    pbp = pbp[[c for c in keep if c in pbp.columns]]
+    pbp = nfl.load_pbp([SEASON]).to_pandas()
     # exclude QB kneels and spikes so EPA/SR match RBSDM
-    d = pbp[pbp["epa"].notna() & (pbp["qb_kneel"] != 1) & (pbp["qb_spike"] != 1)]
+    d = pbp[pbp["epa"].notna() & (pbp["qb_kneel"] != 1) & (pbp["qb_spike"] != 1)
+            & (pbp["week"].isin(WEEKS))]
 
     d = d.copy()
     # rushing EPA: designed runs (rush==1) + scrambles (qb_scramble==1) count as rushing
@@ -223,7 +228,7 @@ def new_figure(subtitle=None, note=None):
     fig.patch.set_facecolor("white")
     ax.set_facecolor("white")
     texts, sizes = draw_base(ax)
-    fig.text(0.5, 0.965, f"{YR_LABEL} EPA per Game and Success Rate",
+    fig.text(0.5, 0.965, f"{WK_LABEL} EPA per Game and Success Rate",
              ha="center", va="center", fontsize=20, fontweight="bold")
     if subtitle:
         fig.text(0.5, 0.937, subtitle, ha="center", va="center",
