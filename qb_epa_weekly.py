@@ -41,7 +41,9 @@ MINPLAYS = _args.minplays
 DBS      = round(0.8 * MINPLAYS)   # dropback floor = 80% of plays
 # output -> Walkthrough 26 / Weekly EPA Circled QBs / Week <wk>
 _home    = os.environ.get("USERPROFILE") or os.path.expanduser("~")
-OUTPUT   = Path(_home) / "Documents" / "Walkthrough 26" / "Weekly EPA Circled QBs" / f"Week {wk}"
+# main folder: "Walkthrough 26" on the Windows PC, "Walkthrough 2026" on the Mac
+_wt       = "Walkthrough 26" if os.name == "nt" else "Walkthrough 2026"
+OUTPUT   = Path(_home) / "Documents" / _wt / "Weekly EPA Circled QBs" / f"Week {wk}"
 CREDIT   = "Figure: @PatKerrane  |  Data: @nflfastR"
 
 # Data arrays — filled by load_data() from the live pull.
