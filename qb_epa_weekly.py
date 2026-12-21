@@ -21,6 +21,10 @@ import unicodedata
 from pathlib import Path
 
 import numpy as np
+import matplotlib
+# draw off-screen at the saved resolution; the Mac's default (Retina) mode
+# measures at 2x and put the circle in the wrong place
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
 from matplotlib.patches import Ellipse
