@@ -68,7 +68,9 @@ WK_FOLDER = _weeks_label(WEEKS, "_")    # for the folder name
 DBS      = round(0.8 * MINPLAYS)   # dropback floor = 80% of plays
 # output -> Walkthrough 26 / Weekly EPA Circled QBs / Week <wk>
 _home    = os.environ.get("USERPROFILE") or os.path.expanduser("~")
-OUTPUT   = Path(_home) / "Documents" / "Walkthrough 26" / "Multi-Week EPA Circled QBs" / WK_FOLDER
+# main folder: "Walkthrough 26" on the Windows PC, "Walkthrough 2026" on the Mac
+_wt       = "Walkthrough 26" if os.name == "nt" else "Walkthrough 2026"
+OUTPUT   = Path(_home) / "Documents" / _wt / "Multi-Week EPA Circled QBs" / WK_FOLDER
 CREDIT   = "Figure: @PatKerrane  |  Data: @nflfastR"
 
 # Data arrays — filled by load_data() from the live pull.
