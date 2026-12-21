@@ -27,11 +27,11 @@ library(tidyr)
 # ---- CONFIG (the only part you touch) -------------------------------
 SHEET_URL   <- "https://docs.google.com/spreadsheets/d/1NtnC6u9lChffRDHYYIu4ESerebHb-tgOK-g_XFpH_Oc/edit"
 SHEET_TAB   <- "PROE"
-# Output folder — Windows -> Documents\Walkthrough 26\weekly_PROE; Mac -> ~/Downloads
+# Output folder — Windows -> Documents\Walkthrough 26\weekly_PROE; Mac -> ~/Documents/Walkthrough 2026
 OUT_DIR <- if (.Platform$OS.type == "windows") {
   "C:/Users/patri/Documents/Walkthrough 26/weekly_PROE"
 } else {
-  file.path(path.expand("~"), "Downloads", "weekly_PROE")
+  file.path(path.expand("~"), "Documents", "Walkthrough 2026", "weekly_PROE")
 }
 FIG_W <- 10; FIG_H <- 5.8    # fixed chart size (inches) — do not change weekly
 
