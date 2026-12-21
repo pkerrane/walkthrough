@@ -13,5 +13,17 @@ cd "$env:USERPROFILE\Documents\Walkthrough 26"; curl -o qb_epa_full.py https://r
 
 #Mac Version
 
-cd ~/Documents/"Walkthrough 26" && curl -o qb_epa_full.py https://raw.githubusercontent.com/pkerrane/walkthrough/refs/heads/main/qb_epa_full.py && python3 qb_epa_full.py --year 2026 --minplays 10
-cd ~/Documents/"Walkthrough 26" && curl -o qb_epa_weekly.py https://raw.githubusercontent.com/pkerrane/walkthrough/refs/heads/main/qb_epa_weekly.py && python3 qb_epa_weekly.py 1 --year 2026 --minplays 10
+cd ~/Documents/"Walkthrough 2026"
+
+#Chart	Command
+#Full season	
+
+python3 qb_epa_full.py --year 2026 --minplays 50
+
+#One week, such as Week 15
+
+python3 qb_epa_weekly.py 16 --year 2026
+
+#Several weeks, such as 14–15
+
+python3 qb_epa_weeks.py 14-16 --year 2026
