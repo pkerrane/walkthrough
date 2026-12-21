@@ -18,7 +18,7 @@ cd ~/Documents/"Walkthrough 2026"
 #Chart	Command
 #Full season	
 
-python3 qb_epa_full.py --year 2026 --minplays 50
+python3 qb_epa_full.py --year 2026 --minplays 115
 
 #One week, such as Week 15
 
