@@ -6,7 +6,7 @@
 #
 # Output goes to the same place as your PROE charts:
 #   Windows -> C:/Users/patri/Documents/Walkthrough 26
-#   Mac     -> ~/Downloads
+#   Mac     -> ~/Documents/Walkthrough 2026
 # =====================================================================
 
 # load relevant libraries
@@ -23,7 +23,7 @@ CIRCLE_STROKE <- 1.8    # ring line thickness
 BASE_DIR <- if (.Platform$OS.type == "windows") {
   "C:/Users/patri/Documents/Walkthrough 26"
 } else {
-  path.expand("~/Downloads")
+  path.expand("~/Documents/Walkthrough 2026")
 }
 OUT_DIR <- file.path(BASE_DIR, "circled_teams")
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)  # builds BASE_DIR too
