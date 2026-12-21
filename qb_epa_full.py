@@ -59,11 +59,13 @@ YR_FOLDER = _years_label(SEASONS, "_")    # for the folder name
 MINPLAYS  = _args.minplays
 DBS       = round(0.8 * MINPLAYS)   # dropback floor = 80% of plays
 _home     = os.environ.get("USERPROFILE") or os.path.expanduser("~")
+# main folder: "Walkthrough 26" on the Windows PC, "Walkthrough 2026" on the Mac
+_wt       = "Walkthrough 26" if os.name == "nt" else "Walkthrough 2026"
 # single season keeps the usual folder; multi-season gets its own
 if len(SEASONS) > 1:
-    OUTPUT = Path(_home) / "Documents" / "Walkthrough 26" / "Multi-Season EPA Circled QBs" / YR_FOLDER
+    OUTPUT = Path(_home) / "Documents" / _wt / "Multi-Season EPA Circled QBs" / YR_FOLDER
 else:
-    OUTPUT = Path(_home) / "Documents" / "Walkthrough 26" / "EPA Circled QBs"
+    OUTPUT = Path(_home) / "Documents" / _wt / "EPA Circled QBs"
 CREDIT    = "Figure: @PatKerrane  |  Data: @nflfastR"
 
 # Data arrays — filled by load_data() from the live pull.
