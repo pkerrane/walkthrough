@@ -38,7 +38,7 @@ GREEN <- "#3BA53B"; BLUE <- "#3D7FD6"
 OUT_DIR <- if (.Platform$OS.type == "windows") {
   "C:/Users/patri/Documents/Walkthrough 26/weekly_percentiles"
 } else {
-  file.path(path.expand("~"), "Downloads", "weekly_percentiles")
+  file.path(path.expand("~"), "Documents", "Walkthrough 2026", "weekly_percentiles")
 }
 
 # ---- auth (same account as the PROE charts) -------------------------
