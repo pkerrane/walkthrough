@@ -35,7 +35,7 @@ OUT_DIR <- if (.Platform$OS.type == "windows") {
   file.path("C:/Users/patri/Documents/Walkthrough 26",
             "Multi-Week Expected Pass Circled Teams", WK_FOLDER)
 } else {
-  file.path(path.expand("~/Downloads"),
+  file.path(path.expand("~/Documents/Walkthrough 2026"),
             "Multi-Week Expected Pass Circled Teams", WK_FOLDER)
 }
 dir.create(OUT_DIR, showWarnings = FALSE, recursive = TRUE)
