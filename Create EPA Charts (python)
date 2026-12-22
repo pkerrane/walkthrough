@@ -22,7 +22,7 @@ python3 qb_epa_full.py --year 2026 --minplays 115
 
 #One week, such as Week 15
 
-python3 qb_epa_weekly.py 16 --year 2026
+python3 qb_epa_weekly.py 15 --year 2026 --minplays 10
 
 #Several weeks, such as 14–15
 
